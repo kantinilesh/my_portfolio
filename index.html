@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8">
@@ -1721,8 +1721,7 @@
   <canvas id="dog" width="32" height="32" aria-hidden="true"></canvas>
   <script>
     const $ = i => document.getElementById(i), root = document.documentElement;
-    try { const t = localStorage.getItem('t'); if (t) root.dataset.theme = t } catch (e) { }
-    $('theme').onclick = () => { const d = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; root.dataset.theme = d ? 'light' : 'dark'; try { localStorage.setItem('t', root.dataset.theme) } catch (e) { } };
+    $('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark' };
 
     // Tech Stack (section-wise with icons)
     const TAB_ICONS = {
