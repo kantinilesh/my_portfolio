@@ -268,7 +268,7 @@
 
     .side {
       position: fixed;
-      top: 40%;
+      top: calc(64px + env(safe-area-inset-top, 0px));
       left: calc(50% + 410px);
       display: none;
       flex-direction: column;
@@ -636,14 +636,59 @@
       filter: grayscale(100%) contrast(1.08)
     }
 
-    .card.proj-extra.is-hidden {
-      display: none
-    }
-
     .proj-more-wrap {
       padding: 0 28px 24px;
       display: flex;
       justify-content: center
+    }
+
+    .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .gh-btn svg {
+      flex: none
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, .52);
+      backdrop-filter: blur(4px)
+    }
+
+    #projDlg {
+      width: min(760px, 94vw);
+      max-height: 86vh;
+      padding: 0;
+      border-radius: 14px;
+      overflow: hidden
+    }
+
+    #projDlg[open] {
+      display: flex;
+      flex-direction: column
+    }
+
+    .proj-dlg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg)
+    }
+
+    .proj-dlg-head h3 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.1
+    }
+
+    .proj-dlg-body {
+      padding: 20px;
+      overflow-y: auto
     }
 
     /* Tech Stack Tabs & Icons */
@@ -1338,7 +1383,7 @@
           composite indexing roughly halved API response time.</p>
         <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span
             class="tag">MySQL</span><span class="tag">RabbitMQ</span><span class="tag">AWS EC2</span></div>
-        <a class="btn" href="https://github.com/kantinilesh/MediConnect" target="_blank" rel="noopener">View code</a>
+        <a class="btn gh-btn" href="https://github.com/kantinilesh/MediConnect" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       </article>
       <article class="card">
         <div class="proj-media"><img src="public/projects/climashield.gif"
@@ -1350,6 +1395,7 @@
           with Telegram push alerts and one-command Docker deployment.</p>
         <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span
             class="tag">Docker</span><span class="tag">Telegram API</span></div>
+        <a class="btn gh-btn" href="https://github.com/kantinilesh/ClimaShield" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       </article>
       <article class="card">
         <div class="proj-media"><img src="public/projects/invenx.gif" alt="InvenX monochrome forecast curve animation"
@@ -1361,6 +1407,7 @@
           logistics cost scenarios.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">LSTM</span><span
             class="tag">XGBoost</span><span class="tag">Next.js</span><span class="tag">Chart.js</span></div>
+        <a class="btn gh-btn" href="https://github.com/kantinilesh/InvenX" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       </article>
       <article class="card">
         <div class="proj-media"><img src="public/projects/finance.gif"
@@ -1372,24 +1419,12 @@
           rose 28.4% on a 60-case benchmark.</p>
         <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span
             class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">AWS EC2</span></div>
-        <a class="btn" href="https://github.com/kantinilesh/Multi-Source-Payment-Reconciliation-Agent" target="_blank"
-          rel="noopener">View code</a>
-      </article>
-      <article class="card proj-extra is-hidden">
-        <div class="proj-media"><img src="public/projects/resilienceops.gif"
-            alt="ResilienceOps monochrome self-healing cluster animation" loading="lazy"></div>
-        <div class="row">
-          <h3>ResilienceOps</h3><small class="mono">2026</small>
-        </div><small>Self-healing cloud platform</small>
-        <p class="m">Self-healing cloud platform on AWS EKS. Recovery takes under 5 minutes instead of 15, covering 8
-          failure domains.</p>
-        <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span
-            class="tag">Jenkins</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
-        <a class="btn" href="https://github.com/kantinilesh/Resilience-OPS" target="_blank" rel="noopener">View code</a>
+        <a class="btn gh-btn" href="https://github.com/kantinilesh/Multi-Source-Payment-Reconciliation-Agent" target="_blank"
+          rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       </article>
     </section>
     <div class="proj-more-wrap">
-      <button type="button" class="btn mono" id="projMore">Show more (1)</button>
+      <button type="button" class="btn mono" id="projMore">Show more (3)</button>
     </div>
 
     <h2 id="stack" class="h2-flex"><span>Tech Stack</span><small class="mono">( select tab to filter )</small></h2>
@@ -1717,6 +1752,52 @@
   <dialog id="dlg" aria-label="Search"><input id="q" placeholder="Jump to…" aria-label="Search sections">
     <div id="res"></div>
   </dialog>
+  <dialog id="projDlg" aria-label="More projects">
+    <div class="proj-dlg-head">
+      <h3>More Projects</h3>
+      <button type="button" class="btn mono" id="projClose" aria-label="Close more projects">✕</button>
+    </div>
+    <div class="proj-dlg-body">
+      <div class="grid">
+        <article class="card">
+          <div class="proj-media"><img src="public/projects/resilienceops.gif"
+              alt="ResilienceOps monochrome self-healing cluster animation" loading="lazy"></div>
+          <div class="row">
+            <h3>ResilienceOps</h3><small class="mono">2026</small>
+          </div><small>Self-healing cloud platform</small>
+          <p class="m">Self-healing cloud platform on AWS EKS. Recovery takes under 5 minutes instead of 15, covering 8
+            failure domains.</p>
+          <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span
+              class="tag">Jenkins</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+          <a class="btn gh-btn" href="https://github.com/kantinilesh/Resilience-OPS" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+        </article>
+        <article class="card">
+          <div class="proj-media"><img src="public/projects/market_entry.gif"
+              alt="NovaHome market entry TAM SAM SOM and scenario curves animation" loading="lazy"></div>
+          <div class="row">
+            <h3>Market Entry Strategy</h3><small class="mono">2026</small>
+          </div><small>International market expansion case</small>
+          <p class="m">End-to-end consulting strategy case assessing NovaHome’s international entry via MECE issue trees,
+            bottom-up TAM/SAM/SOM sizing, SQL cohorts, and Monte Carlo unit economics.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span
+              class="tag">Power BI</span><span class="tag">Unit Economics</span></div>
+          <a class="btn gh-btn" href="https://github.com/kantinilesh/market-entry-expansion-strategy" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+        </article>
+        <article class="card">
+          <div class="proj-media"><img src="public/projects/shortlistwaala.gif"
+              alt="ShortlistWaala candidate ranking pipeline animation" loading="lazy"></div>
+          <div class="row">
+            <h3>ShortlistWaala</h3><small class="mono">2026</small>
+          </div><small>Candidate discovery &amp; ranking pipeline</small>
+          <p class="m">11-phase ranking engine over 100K candidates blending BM25 + MiniLM dense embeddings with RRF,
+            LightGBM LambdaRank, and Cross-Encoder reranking in ~30s.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">LightGBM</span><span
+              class="tag">MiniLM</span><span class="tag">Docker</span><span class="tag">Gradio</span></div>
+          <a class="btn gh-btn" href="https://github.com/kantinilesh/ShortlistWaala-IndiaRunsHackathon" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+        </article>
+      </div>
+    </div>
+  </dialog>
   <div class="gh-tip" id="ghTip" role="tooltip"></div>
   <canvas id="dog" width="32" height="32" aria-hidden="true"></canvas>
   <script>
@@ -1775,19 +1856,12 @@
     });
     show('All');
 
-    // Projects Show More / Less
-    const extraCards = [...document.querySelectorAll('.card.proj-extra')];
-    const projMore = $('projMore');
-    if (extraCards.length && projMore) {
-      let expanded = false;
-      const syncProjBtn = () => {
-        extraCards.forEach(c => c.classList.toggle('is-hidden', !expanded));
-        projMore.textContent = expanded ? 'Show less' : `Show more (${extraCards.length})`;
-      };
-      syncProjBtn();
-      projMore.onclick = () => { expanded = !expanded; syncProjBtn() };
-    } else if (projMore) {
-      projMore.style.display = 'none';
+    // Projects Show More Pop-up Modal
+    const projMore = $('projMore'), projDlg = $('projDlg'), projClose = $('projClose');
+    if (projMore && projDlg) {
+      projMore.onclick = () => { if (!projDlg.open) projDlg.showModal() };
+      projClose.onclick = () => projDlg.close();
+      projDlg.onclick = e => { if (e.target === projDlg) projDlg.close() };
     }
 
     // Search Modal
