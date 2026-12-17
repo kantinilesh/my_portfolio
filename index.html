@@ -337,12 +337,13 @@
       position: fixed;
       left: 0;
       top: 0;
-      width: 32px;
-      height: 32px;
+      width: 48px;
+      height: 48px;
+      background: url("public/dog-sprite.png") 0 0 / 192px 480px no-repeat;
       pointer-events: none;
       image-rendering: pixelated;
-      transform: translate(-64px, -64px);
-      z-index: 20
+      transform: translate(-96px, -96px);
+      z-index: 30
     }
 
     @media(hover:none), (prefers-reduced-motion:reduce) {
@@ -1799,7 +1800,7 @@
     </div>
   </dialog>
   <div class="gh-tip" id="ghTip" role="tooltip"></div>
-  <canvas id="dog" width="32" height="32" aria-hidden="true"></canvas>
+  <div id="dog" aria-hidden="true"></div>
   <script>
     const $ = i => document.getElementById(i), root = document.documentElement;
     $('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark' };
@@ -1890,131 +1891,51 @@
     addEventListener('pointermove', follow); addEventListener('pointerdown', follow);
     document.documentElement.addEventListener('mouseleave', () => look(1, 1));
 
-    // Pixelated Running & Sitting Dog (slowly trots toward arrow and sits there)
+    // 8-Directional Pixel Corgi (runs in all 8 directions toward cursor & sits a distance away when paused)
     (function initPixelDog() {
-      const canvas = $('dog');
-      if (!canvas || matchMedia('(hover:none),(prefers-reduced-motion:reduce)').matches) return;
-      const ctx = canvas.getContext('2d');
-      // 16x16 pixel matrices: '.'=transparent, '#'=black outline, 'W'=white coat, 'T'=tan/grey ear & spot, 'N'=nose/eye
-      const SPRITES = {
-        sit1: [
-          '................',
-          '....##....##....',
-          '...#TT#..#TT#...',
-          '...#TWW##WWT#...',
-          '...#WWWWWWWW#...',
-          '...#WNWWWWWN#...',
-          '...#WWWNNWWW#...',
-          '....#WWWWWW#....',
-          '...#WWWWWWWW#...',
-          '..#WW#WWWW#WW#..',
-          '..#WW#WWWW#WW#..',
-          '..#WW#WWWW#WW#.#',
-          '...##WWWWWW##.#W',
-          '....#WW##WW#.##.',
-          '....###..###....',
-          '................'
-        ],
-        sit2: [
-          '................',
-          '....##....##....',
-          '...#TT#..#TT#...',
-          '...#TWW##WWT#...',
-          '...#WWWWWWWW#...',
-          '...#WNWWWWWN#...',
-          '...#WWWNNWWW#...',
-          '....#WWWWWW#....',
-          '...#WWWWWWWW#...',
-          '..#WW#WWWW#WW#..',
-          '..#WW#WWWW#WW##.',
-          '..#WW#WWWW#WW#W#',
-          '...##WWWWWW##.#.',
-          '....#WW##WW#....',
-          '....###..###....',
-          '................'
-        ],
-        run1: [
-          '................',
-          '..........##.##.',
-          '.........#TT#TT#',
-          '........#WWWWWW#',
-          '........#WWWNWN#',
-          '.#......#WWWWNN#',
-          '#W#..####WWWWW#.',
-          '.#W##WWWWWWWW#..',
-          '..#WWWWWWWWW#...',
-          '..#WWWWWWWWW#...',
-          '..#WW#####WW#...',
-          '.#WW#.....#WW#..',
-          '#WW#.......#WW#.',
-          '.##.........##..',
-          '................',
-          '................'
-        ],
-        run2: [
-          '................',
-          '..........##.##.',
-          '.........#TT#TT#',
-          '........#WWWWWW#',
-          '........#WWWNWN#',
-          '..#.....#WWWWNN#',
-          '.#W#.####WWWWW#.',
-          '..#W#WWWWWWWW#..',
-          '..#WWWWWWWWW#...',
-          '..#WWWWWWWWW#...',
-          '...#W#####WW#...',
-          '...#W#...#W#....',
-          '...#W#...#W#....',
-          '...##.....##....',
-          '................',
-          '................'
-        ]
-      };
-      const PAL = { '#': '#161616', W: '#fafaf9', T: '#b59b7c', N: '#161616' };
-      function drawSprite(key, flipX) {
-        ctx.clearRect(0, 0, 32, 32);
-        const rows = SPRITES[key];
-        for (let y = 0; y < 16; y++) {
-          for (let x = 0; x < 16; x++) {
-            const ch = rows[y][x];
-            if (ch === '.') continue;
-            ctx.fillStyle = PAL[ch];
-            const px = flipX ? (15 - x) * 2 : x * 2;
-            ctx.fillRect(px, y * 2, 2, 2);
-          }
-        }
+      const dog = $('dog');
+      if (!dog || matchMedia('(hover:none),(prefers-reduced-motion:reduce)').matches) return;
+      // Row map for octants of atan2(vy, vx): 0:R, 1:DR, 2:D, 3:DL, 4:L, 5:UL, 6:U, 7:UR
+      const DIR_ROW = [5, 8, 7, 6, 3, 0, 1, 2];
+      const STOP_DIST = 48;
+      let dx = 120, dy = 140, mx = 120, my = 140, active = false;
+      let col = 0, row = 9, sitStage = 3, lastAnim = 0, lastFaceLeft = false;
+
+      function setFrame(r, c, flipX) {
+        dog.style.backgroundPosition = `${-c * 48}px ${-r * 48}px`;
+        dog.style.transform = `translate(${Math.round(dx - 24)}px, ${Math.round(dy - 40)}px)${flipX ? ' scaleX(-1)' : ''}`;
       }
-      let dx = 120, dy = 140, mx = 120, my = 140, active = false, tick = 0, facingLeft = false, lastAnim = 0, frameKey = 'sit1';
+
       addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; active = true });
+
       function step(ts) {
         if (active) {
-          const tx = mx + 18, ty = my + 18;
-          const vx = tx - dx, vy = ty - dy;
+          const vx = mx - dx, vy = my - dy;
           const dist = Math.hypot(vx, vy);
-          if (dist > 14) {
-            const spd = Math.min(2.35, Math.max(1.1, dist * 0.045));
+          if (dist > STOP_DIST) {
+            const spd = Math.min(2.6, Math.max(1.4, dist * 0.04));
             dx += (vx / dist) * spd;
             dy += (vy / dist) * spd;
-            if (Math.abs(vx) > 2) facingLeft = vx < 0;
-            if (ts - lastAnim > 130) {
-              tick = (tick + 1) % 2;
-              frameKey = tick === 0 ? 'run1' : 'run2';
-              drawSprite(frameKey, facingLeft);
+            if (Math.abs(vx) > 2) lastFaceLeft = vx < 0;
+            const oct = ((Math.round(Math.atan2(vy, vx) / (Math.PI / 4)) % 8) + 8) % 8;
+            row = DIR_ROW[oct];
+            sitStage = 0;
+            if (ts - lastAnim > 95) {
+              col = (col + 1) % 4;
               lastAnim = ts;
             }
+            setFrame(row, col, false);
           } else {
-            if (ts - lastAnim > 380) {
-              tick = (tick + 1) % 2;
-              frameKey = tick === 0 ? 'sit1' : 'sit2';
-              drawSprite(frameKey, false);
+            row = 9; // Sit (End State)
+            if (sitStage < 3 && ts - lastAnim > 115) {
+              sitStage++;
               lastAnim = ts;
             }
+            setFrame(9, sitStage, lastFaceLeft);
           }
-          canvas.style.transform = `translate(${Math.round(dx - 16)}px, ${Math.round(dy - 26)}px)`;
         }
         requestAnimationFrame(step);
       }
-      drawSprite('sit1', false);
       requestAnimationFrame(step);
     })();
 
